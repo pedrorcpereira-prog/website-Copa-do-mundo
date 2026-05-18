@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasil 2026 | O Giro do Hexa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="ball-animation" class="ball"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="cbf.png" alt="Escudo CBF" class="logo-img">
+            <span>CBF 2026</span>
+        </div>
+
+        <!-- COUNTDOWN COMPACTO -->
+        <div class="countdown-wrap">
+            <div class="event-info">
+                <h3>Copa do Mundo da FIFA 2026™</h3>
+            </div>
+            <div class="countdown-blocks">
+                <div class="cd-block">
+                    <span class="cd-number" id="cd-days">--</span>
+                    <span class="cd-label">dias</span>
+                </div>
+                <div class="cd-sep">:</div>
+                <div class="cd-block">
+                    <span class="cd-number" id="cd-hours">--</span>
+                    <span class="cd-label">horas</span>
+                </div>
+                <div class="cd-sep">:</div>
+                <div class="cd-block">
+                    <span class="cd-number" id="cd-mins">--</span>
+                    <span class="cd-label">min</span>
+                </div>
+                <div class="cd-sep">:</div>
+                <div class="cd-block">
+                    <span class="cd-number" id="cd-secs">--</span>
+                    <span class="cd-label">seg.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="botoes_nav">
+            <ul>
+                <li><a href="#" data-section="home">Início</a></li>
+                <li><a href="#" data-section="sobre">O Time</a></li>
+                <li><a href="#" data-section="historia">História</a></li>
+                <li><a href="#" data-section="sede">O Caminho</a></li>
+                <li><a href="#" data-section="pais">O País</a></li>
+                <li><a href="#" data-section="cultura">Cultura</a></li>
+                <li><a href="#" data-section="galeria">Galeria</a></li>
+                <li><a href="#" data-section="contato">Contato</a></li>
+                <li><a href="#" data-section="modal-quiz">Quiz</a></li>
+                <li><a href="#" data-section="agenda">Agenda</a></li>
+                <li><a href="#" data-section="conquistas">Hall da Fama</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-carousel">
+        <section id="home" class="active">
+            <div class="content">
+                <img src="Bandeira.jpg" alt="Bandeira do Brasil" class="hero-flag">
+                <h2>BRASIL 2026</h2>
+                <p>"A única seleção pentacampeã do mundo, pronta para elevar o futebol ao topo novamente em 2026."</p>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <div class="content">
+                <h2>A Seleção Canarinho</h2>
+                <p><strong>Treinador:</strong> Dorival Júnior</p>
+                <div class="player-grid">
+                    <div class="player-card">
+                        <img src="img/alisson.jpg" alt="Alisson">
+                        <p>Alisson - Goleiro</p>
+                    </div>
+                    <div class="player-card">
+                        <img src="img/vinijr.jpg" alt="Vini Jr">
+                        <p>Vini Jr - Atacante</p>
+                    </div>
+                    <div class="player-card">
+                        <img src="img/Marquinhos.jpg" alt="Marquinhos">
+                        <p>Marquinhos - Zagueiro</p>
+                    </div>
+                    <div class="player-card">
+                        <img src="img/Neymar.jpg" alt="Neymar Jr">
+                        <p>Neymar Jr - Atacante</p>
+                    </div>
+                    <div class="player-card">
+                        <img src="img/Gabriel.jpg" alt="Gabriel">
+                        <p>Gabriel - Zagueiro</p>
+                    </div>
+                    <div class="player-card">
+                        <img src="img/Rafhinha.jpg" alt="Raphinha">
+                        <p>Raphinha - Atacante</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card small-card clickable" onclick="abrirModal('modal-quiz')">
+            <h3>🎮 Quiz do Hexa</h3>
+            <p>Teste seus conhecimentos!</p>
+        </section>
+
+        <section id="modal-quiz">
+            <div id="modal-quiz" class="modal" onclick="fecharFora(event, 'modal-quiz')">
+                <div class="modal-content card" style="max-width: 600px;">
+                    <span class="close-btn" onclick="fecharModal('modal-quiz')">&times;</span>
+                    <h2>Desafio do Hexa 🏆</h2>
+                    <div id="quiz-container">
+                        <div id="question-container">
+                            <p id="question-text" style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold;"></p>
+                            <div id="answer-buttons" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                        </div>
+                        <div id="result-container" class="hidden" style="text-align: center;">
+                            <h3 id="score-text"></h3>
+                            <button class="btn-main" onclick="reiniciarQuiz()" style="margin-top: 20px;">Jogar Novamente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia">
+            <div class="content">
+                <img src="img/taca.jpg" alt="content">
+                <h2>História nas Copas</h2>
+                <p>O Brasil é o maior vencedor da história com 5 títulos mundiais.</p>
+                <p>Momento Marcante: O Tri em 1970 com Pelé e o esquadrão imortal.</p>
+            </div>
+        </section>
+
+        <section id="sede">
+            <div class="content">
+                <h2>Sede e Estádios</h2>
+                <p>Grupo O: Brasil jogará nos EUA na primeira fase.</p>
+                <div class="stadium-photos">
+                    <img src="img/lincoln.jpg" alt="SoFi Stadium">
+                    <img src="img/metlife.jpg" alt="MetLife Stadium">
+                    <img src="img/Hard.jpg" alt="Hard Rock Stadium">
+                </div>
+            </div>
+        </section>
+
+        <section id="pais">
+            <div class="content">
+                <h2>O Brasil</h2>
+                <p><strong>Continente:</strong> Americano</p>
+                <p><strong>Capital:</strong> Brasília</p>
+                <p><strong>População:</strong> 215 Milhões</p>
+                <p><strong>Idioma:</strong> Português</p>
+                <p>Famoso por sua riqueza cultural única e pela imensidão exuberante da majestosa Floresta Amazônica, patrimônio natural do planeta.</p>
+            </div>
+        </section>
+
+        <section id="cultura">
+            <div class="content">
+                <h2>Cultura e Curiosidades</h2>
+                <p>Gastronomia: Feijoada</p>
+                <p>Estilo: Samba e Carnaval</p>
+                <ul style="list-style:none; margin-top:10px;">
+                    <li>⚽ Única seleção a jogar todas as Copas.</li>
+                    <li>☕ Maior produtor de café do mundo.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <div class="content">
+                <h2>Galeria</h2>
+                <div class="mosaic-grid">
+                    <div class="gallery-item"><img src="Bandeira.jpg" alt="Bandeira"></div>
+                    <div class="gallery-item"><img src="img/Galeria.jpg" alt="Galeria"></div>
+                    <div class="gallery-item"><img src="img/Cafu.jpg" alt="Cafu"></div>
+                    <div class="gallery-item"><img src="img/Hugo.jpg" alt="Hugo"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <div class="content">
+                <h2>Fique por Dentro</h2>
+                <form id="contact-form">
+                    <input type="text" id="nome" placeholder="Seu Nome" required>
+                    <input type="email" id="email" placeholder="Seu E-mail" required>
+                    <input type="text" id="assunto" placeholder="Assunto" required>
+                    <button type="submit" id="btn-submit">Enviar</button>
+                </form>
+                <p id="success-msg" style="display:none; color: #4dfd9f; margin-top: 15px;">Mensagem enviada com sucesso!</p>
+            </div>
+        </section>
+
+        <section id="agenda">
+            <div class="content">
+                <h2>🗓️ Agenda do Hexa</h2>
+                <p>Acompanhe as datas e locais dos confrontos na primeira fase.</p>
+                <div class="agenda-container">
+                    <div class="match-card">
+                        <div class="match-day">13 JUN</div>
+                        <div class="match-details">
+                            <span class="teams">🇧🇷 BRASIL vs 🇲🇦 MARROCOS</span>
+                            <span class="venue">📍 MetLife Stadium - Nova York</span>
+                        </div>
+                        <div class="match-time">19:00</div>
+                    </div>
+                    <div class="match-card highlighted">
+                        <div class="match-day">19 JUN</div>
+                        <div class="match-details">
+                            <span class="teams">🇧🇷 BRASIL vs 🇭🇹 HAITI</span>
+                            <span class="venue">📍 Lincoln Financial Field, Filadélfia</span>
+                        </div>
+                        <div class="match-time">21:30</div>
+                    </div>
+                    <div class="match-card">
+                        <div class="match-day">24 JUN</div>
+                        <div class="match-details">
+                            <span class="teams">🇧🇷 BRASIL vs 🏴󠁧󠁢󠁳󠁣󠁴󠁿 ESCÓCIA</span>
+                            <span class="venue">📍 Hard Rock Stadium, Miami</span>
+                        </div>
+                        <div class="match-time">19:00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conquistas">
+            <div class="content">
+                <h2>🏆 Galeria de Glórias</h2>
+                <p>Os ícones que transformaram o Brasil na maior potência do futebol.</p>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">05</span>
+                        <span class="stat-label">Copas do Mundo</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">09</span>
+                        <span class="stat-label">Copas América</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">04</span>
+                        <span class="stat-label">Copas das Confederações</span>
+                    </div>
+                </div>
+                <div class="legends-grid">
+                    <div class="legend-card card-pele">
+                        <div class="legend-info">
+                            <img src="img/pele.png" alt="Pelé">
+                            <h3>Pelé</h3>
+                            <p>O Rei do Futebol. 3 títulos mundiais.</p>
+                        </div>
+                    </div>
+                    <div class="legend-card card-ronaldo">
+                        <div class="legend-info">
+                            <img src="img/rono.jpg" alt="Ronaldo">
+                            <h3>Ronaldo</h3>
+                            <p>O Fenômeno. Herói do Penta em 2002.</p>
+                        </div>
+                    </div>
+                    <div class="legend-card card-garrincha">
+                        <div class="legend-info">
+                            <img src="img/gara.jpg" alt="Garrincha">
+                            <h3>Garrincha</h3>
+                            <p>A Alegria do Povo. O gênio de 1962.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
